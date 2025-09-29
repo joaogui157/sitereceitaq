@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catálogo de Receitas de Bolos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #fff9f0;
+      color: #333;
+      display: flex;
+      height: 100vh;
+    }
+
+    header {
+      background-color: #ff7043;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      padding-top: 60px; /* para não ficar atrás do header */
+    }
+
+    nav {
+      width: 220px;
+      background-color: #ffccbc;
+      padding: 1rem;
+      border-right: 2px solid #ff7043;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    nav h2 {
+      margin-top: 0;
+      color: #bf360c;
+    }
+
+    nav ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    nav li {
+      padding: 10px;
+      margin-bottom: 5px;
+      background-color: #ffe0b2;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    nav li:hover, nav li.active {
+      background-color: #ff7043;
+      color: white;
+    }
+
+    main {
+      flex-grow: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    main h2 {
+      color: #d84315;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    main h2 img {
+      max-height: 60px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    ul, ol {
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #ff7043;
+      color: white;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Catálogo de Receitas de Bolos</header>
+
+  <div class="container">
+    <nav>
+      <h2>Bolos disponíveis</h2>
+      <ul id="cakeList">
+        <!-- Lista gerada pelo JS -->
+      </ul>
+    </nav>
+
+    <main>
+      <h2 id="cakeTitle">Selecione um bolo</h2>
+      <section>
+        
+        <h3>Ingredientes</h3>
+        <ul id="ingredientsList"></ul>
+      </section>
+      <img id = 'img' src="" alt="">
+      <section>
+        <h3>Modo de Preparo</h3>
+        <ol id="preparationSteps"></ol>
+      </section>
+    </main>
+  </div>
+
+  <footer>Feito por você - Seu Catálogo de Receitas</footer>
+
+  <script>
+    
+    // Dados das receitas com imagem
+    const recipes = [
+      {
+        name: "Bolo de Cenoura",
+        image: "https://trembaodeliciasdeminas.com.br/wp-content/uploads/2023/02/bolo_de_cenoura_com_ganache_de_chocolate.jpg",
+        ingredients: [
+          "3 cenouras médias picadas",
+          "4 ovos",
+          "1 xícara de óleo",
+          "2 xícaras de açúcar",
+          "2 e 1/2 xícaras de farinha de trigo",
+          "1 colher (sopa) de fermento em pó"
+        ],
+        
+        preparation: [
+          "Bata no liquidificador as cenouras, ovos e óleo até virar um creme.",
+          "Despeje em uma tigela e misture o açúcar, a farinha e o fermento.",
+          "Coloque a massa em uma forma untada e enfarinhada.",
+          "Asse em forno pré-aquecido a 180°C por cerca de 40 minutos."
+        ]
+      },
+      
+      {
+        name: "Bolo de Chocolate",
+        image: "https://www.confeiteiradesucesso.com/wp-content/uploads/2019/02/bolodechocolatereceitaf.jpg",
+        ingredients: [
+          "3 ovos",
+          "2 xícaras de açúcar",
+          "1 xícara de leite",
+          "1/2 xícara de óleo",
+          "2 xícaras de farinha de trigo",
+          "1 xícara de cacau em pó",
+          "1 colher (sopa) de fermento em pó"
+        ],
+        preparation: [
+          "Misture os ovos, açúcar, leite e óleo.",
+          "Adicione a farinha e o cacau peneirados, misturando bem.",
+          "Por último, incorpore o fermento delicadamente.",
+          "Coloque a massa em uma forma untada e asse a 180°C por 35-40 minutos."
+        ]
+      },
+      {
+        name: "Bolo de Fubá",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0v8UfQNOvJpqlId8oUWRiTRTQdTZ0aqjBFQ&s",
+        ingredients: [
+          "3 ovos",
+          "2 xícaras de açúcar",
+          "1 xícara de leite",
+          "1/2 xícara de óleo",
+          "1 e 1/2 xícara de farinha de trigo",
+          "1 xícara de fubá",
+          "1 colher (sopa) de fermento em pó"
+        ],
+        image : 'https://receitatodahora.com.br/wp-content/uploads/2025/02/bolo-de-fuba-com-creme-de-leite-1002-1024x683.jpg.webp',
+        preparation: [
+          "Bata os ovos, açúcar, leite e óleo no liquidificador.",
+          "Misture a farinha, fubá e fermento em uma tigela.",
+          "Junte o líquido batido com os ingredientes secos e misture bem.",
+          "Asse em forno pré-aquecido a 180°C por cerca de 40 minutos."
+        ]
+      }
+    ];
+      
+      const cakeList = document.getElementById("cakeList");
+    const cakeTitle = document.getElementById("cakeTitle");
+    const ingredientsList = document.getElementById("ingredientsList");
+    const preparationSteps = document.getElementById("preparationSteps");
+
+    function showRecipe(index) {
+      const recipe = recipes[index];
+
+      // Atualiza título com imagem
+      cakeTitle.innerHTML = `
+        <img src="${recipe.image}" alt="${recipe.name}" />
+        ${recipe.name}
+      `;
+
+      // Limpa listas anteriores
+      ingredientsList.innerHTML = "";
+      preparationSteps.innerHTML = "";
+
+      // Preenche ingredientes
+      recipe.ingredients.forEach(ingredient => {
+        const li = document.createElement("li");
+        li.textContent = ingredient;
+        ingredientsList.appendChild(li);
+      });
+
+      // Preenche modo de preparo
+      recipe.preparation.forEach(step => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        preparationSteps.appendChild(li);
+      });
+
+      // Marca item ativo no menu
+      Array.from(cakeList.children).forEach((li, idx) => {
+        li.classList.toggle("active", idx === index);
+      });
+    }
+
+    // Preenche lista de bolos
+    recipes.forEach((cake, index) => {
+      const li = document.createElement("li");
+      li.textContent = cake.name;
+      li.addEventListener("click", () => showRecipe(index));
+      cakeList.appendChild(li);
+    });
+
+    // Exibe o primeiro bolo por padrão
+    if (recipes.length > 0) {
+      showRecipe(0);
+    }
+  </script>
+
+</body>
+</html>
